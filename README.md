@@ -548,3 +548,224 @@ the current dataset.
 
 Future work should expand the dataset, repeat experiments to measure
 variability, and compare specialized models before and after fine-tuning.
+
+## Supervised Fine-Tuning (SFT) Dataset
+
+In addition to the evaluation benchmark, Salt Bench provides
+a supervised fine-tuning dataset for specializing language
+models in Salt bug fixing.
+
+The dataset is generated from real GitHub issues and their
+corresponding merged pull requests, without requiring
+synthetic bugs or LLM-generated solutions.
+
+### Dataset Splits
+
+| Split | Instances | Purpose |
+|-------|----------:|---------|
+| Training | 36 | Supervised fine-tuning |
+| Validation | 4 | Training loss evaluation and checkpoint selection |
+| Test | 4 | Functional evaluation with SWE-bench |
+| Rejected | 5 | Excluded during dataset generation |
+| **Total** | **49** | |
+
+The four benchmark instances are excluded from both the
+training and validation datasets.
+
+### Dataset Files
+
+```text
+training-data/
+├── train.jsonl
+├── validation.jsonl
+├── rejected.jsonl
+└── splits.json
+```
+
+- `train.jsonl`: supervised fine-tuning examples.
+- `validation.jsonl`: held-out SFT validation examples.
+- `rejected.jsonl`: rejected instances and rejection reasons.
+- `splits.json`: dataset membership and random seed for
+  reproducibility.
+
+The functional evaluation dataset remains available at:
+
+```text
+data/salt-bench/test.parquet
+```
+
+### Training Example Format
+
+Each example contains a conversation with three messages:
+
+- **System:** instructions to fix a Salt bug and return
+  a unified diff.
+- **User:** the original GitHub issue and relevant source
+  code excerpts from the repository before the fix.
+- **Assistant:** the reference patch extracted from the
+  merged pull request.
+
+The dataset uses the following JSONL structure:
+
+```json
+{
+  "instance_id": "saltstack__salt-XXXXX",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Bug fixing instructions"
+    },
+    {
+      "role": "user",
+      "content": "Issue description and original source code"
+    },
+    {
+      "role": "assistant",
+      "content": "Reference unified diff"
+    }
+  ]
+}
+```
+
+### Dataset Generation
+
+The generation process:
+
+1. Loads the collected SWE-bench task instances.
+2. Excludes existing benchmark instances.
+3. Filters reference patches to retain changes under `salt/`.
+4. Retrieves the original source code at each base commit.
+5. Extracts 50 lines of context before and after each
+   modified region, merging overlapping regions.
+6. Creates conversational SFT examples.
+7. Splits the examples into training and validation sets
+   using a fixed random seed (42).
+
+Changelog entries, packaging changes and other modifications
+outside the `salt/` directory are excluded.
+
+The generation process is deterministic and does not require
+an LLM, GPU, Docker containers or paid API calls.
+
+To regenerate the datasets:
+
+```bash
+mkdir -p repositories
+
+git clone https://github.com/saltstack/salt.git \
+    repositories/salt
+
+uv run scripts/generate_training_data.py
+```
+
+### Checking Context Length
+
+Before fine-tuning, check the token length of each example
+using the tokenizer of the target model:
+
+```bash
+uv run --with transformers \
+    python scripts/check_training_data.py \
+    --model <huggingface-model-id>
+```
+
+The script reports individual example lengths and dataset
+coverage for the following context sizes:
+
+- 4,096 tokens
+- 8,192 tokens
+- 16,384 tokens
+- 32,768 tokens
+
+Examples exceeding the selected training context length
+should be filtered rather than truncating the reference
+patch.
+
+### Loading the Dataset
+
+The JSONL files can be loaded using Hugging Face Datasets
+and used with training frameworks such as Unsloth.
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset(
+    "json",
+    data_files={
+        "train": "training-data/train.jsonl",
+        "validation": "training-data/validation.jsonl",
+    },
+)
+
+print(dataset)
+```
+
+The model-specific chat template must be applied before
+training.
+
+For this experiment, supervised loss should preferably be
+computed only on the assistant response (the reference
+patch).
+
+### Proposed Fine-Tuning Experiment
+
+The initial experiment aims to determine whether supervised
+fine-tuning on real Salt bug fixes improves the ability of
+small language models to resolve Salt issues.
+
+The proposed workflow is:
+
+1. Evaluate the base model on Salt Bench.
+2. Fine-tune the model using SFT with LoRA or QLoRA.
+3. Monitor training and validation loss.
+4. Evaluate the fine-tuned model on Salt Bench using the
+   same agent configuration as the baseline.
+5. Compare the results before and after fine-tuning.
+
+Suggested evaluation metrics:
+
+| Metric | Description |
+|--------|-------------|
+| Resolved instances | Number and percentage of bugs fixed |
+| FAIL_TO_PASS | Previously failing tests that now pass |
+| PASS_TO_PASS | Previously passing tests that still pass |
+| Inference time | Time required to attempt each task |
+| API calls | Number of model calls per task |
+| Inference cost | Estimated cost, when applicable |
+
+### Limitations
+
+This is an experimental dataset intended to validate the
+fine-tuning and evaluation workflow.
+
+- The training dataset is small and is not expected to
+  provide statistically robust conclusions.
+- Training and validation patches have not been
+  functionally validated with unit tests.
+- Filtering patches may remove changes required for a
+  complete fix.
+- Relevant source code is selected using the reference
+  patch, providing oracle bug localization.
+- The model learns patch generation rather than repository
+  exploration or tool usage.
+- Source code excerpts may omit relevant dependencies,
+  imports or definitions.
+- Duplicate issues, related fixes and backports have not
+  yet been systematically identified across dataset splits.
+- Potential contamination from model pre-training has not
+  been ruled out.
+
+Unlike the SFT datasets, the four functional benchmark
+instances have been validated using both reference patches
+and negative controls.
+
+### Future Work
+
+- Expand the training, validation and evaluation datasets.
+- Detect duplicate issues and related fixes across splits.
+- Validate training patches with unit tests.
+- Generate executable agent trajectories from real bugs.
+- Compare direct patch SFT against agent trajectory SFT.
+- Evaluate specialized small language models against
+  general-purpose models.
+- Measure quality, inference time and resource consumption.
