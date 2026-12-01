@@ -1,0 +1,5 @@
+{"instance_id": "saltstack__salt-70941", "reason": "No Salt source code changes"}
+{"instance_id": "saltstack__salt-70936", "reason": "No Salt source code changes"}
+{"instance_id": "saltstack__salt-70858", "reason": "fatal: path 'salt/cache/_cluster_replicator.py' exists on disk, but not in 'd32a45358c6ae1bad552871a96cb390d98fdcdb1'"}
+{"instance_id": "saltstack__salt-70759", "reason": "fatal: path 'salt/cluster/consensus/raft/topology.py' exists on disk, but not in 'eb91ee06dd1c691b374351434b6d91b3a318a6cd'"}
+{"instance_id": "saltstack__salt-70683", "reason": "No Salt source code changes"}

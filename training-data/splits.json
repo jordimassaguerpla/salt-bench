@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "train": [
+    "saltstack__salt-70775",
+    "saltstack__salt-70772",
+    "saltstack__salt-70795",
+    "saltstack__salt-70696",
+    "saltstack__salt-70686",
+    "saltstack__salt-70820",
+    "saltstack__salt-70766",
+    "saltstack__salt-70787",
+    "saltstack__salt-70769",
+    "saltstack__salt-70756",
+    "saltstack__salt-70702",
+    "saltstack__salt-70847",
+    "saltstack__salt-70852",
+    "saltstack__salt-70780",
+    "saltstack__salt-70706",
+    "saltstack__salt-70768",
+    "saltstack__salt-70763",
+    "saltstack__salt-70810",
+    "saltstack__salt-70864",
+    "saltstack__salt-70790",
+    "saltstack__salt-70758",
+    "saltstack__salt-70715",
+    "saltstack__salt-70939",
+    "saltstack__salt-70846",
+    "saltstack__salt-70680",
+    "saltstack__salt-70668",
+    "saltstack__salt-70908",
+    "saltstack__salt-70786",
+    "saltstack__salt-70687",
+    "saltstack__salt-70688",
+    "saltstack__salt-70691",
+    "saltstack__salt-70708",
+    "saltstack__salt-70710",
+    "saltstack__salt-70739",
+    "saltstack__salt-70675",
+    "saltstack__salt-70689"
+  ],
+  "validation": [
+    "saltstack__salt-70692",
+    "saltstack__salt-70684",
+    "saltstack__salt-70694",
+    "saltstack__salt-70862"
+  ],
+  "test": [
+    "saltstack__salt-70667",
+    "saltstack__salt-70716",
+    "saltstack__salt-70770",
+    "saltstack__salt-70912"
+  ]
+}
