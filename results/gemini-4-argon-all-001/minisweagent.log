@@ -1,0 +1,328 @@
+2026-12-01 11:20:27,994 - minisweagent - INFO - Loading dataset ./data/salt-bench, split test...
+2026-12-01 11:20:28,016 - minisweagent - INFO - Running on 4 instances...
+2026-12-01 11:20:28,016 - minisweagent - INFO - Building agent config from specs: ['swebench.yaml', 'configs/salt-bench.yaml']
+2026-12-01 11:20:28,027 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-a2cf923c -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70667:latest sleep 2h
+2026-12-01 11:20:28,029 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-25644808 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70716:latest sleep 2h
+2026-12-01 11:20:28,170 - minisweagent.environment - INFO - Started container minisweagent-a2cf923c with ID 5b5d6bf0d3b48e62ec0a5c3de208d99b90167c2333d9785b42df8454884477c7
+2026-12-01 11:20:28,177 - minisweagent.environment - INFO - Started container minisweagent-25644808 with ID bc3d8f29b19047dc6049f7ded74f54ca53554bd52541fc3d679cf1ad534a51d6
+2026-12-01 11:24:39,425 - minisweagent - ERROR - Error processing instance saltstack__salt-70716: litellm.BadRequestError: GeminiException BadRequestError - {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4138, in post
+    response: Final = client.post(
+                      ~~~~~~~~~~~^
+        url=url_for(url, body), headers=dict(fresh_headers()), json=dict(body), logging_obj=logging_obj
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py", line 1856, in post
+    _raise_masked_sync_error(e, stream)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py", line 623, in _raise_masked_sync_error
+    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None
+litellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '403 Forbidden' for url 'https://generativelanguage.googleapis.com/v1alpha/models/gemini-4-argon:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 6653, in completion
+    response = _complete_vertex_ai_beta(_dispatch_ctx)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 3946, in _complete_vertex_ai_beta
+    return vertex_chat_completion.completion(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<17 lines>...
+        extra_headers=headers,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4164, in completion
+    _, (sent_body, first_response) = post_with_fresh_cache_sync(data, rebuild, accepted, log_request)
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/context_caching/rejected_cache_retry.py", line 77, in post_with_fresh_cache_sync
+    return body, post(body)
+                 ~~~~^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/rejected_thought_signature_retry.py", line 222, in post_with_accepted_thought_signatures_sync
+    return body, post(body)
+                 ~~~~^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4144, in post
+    raise VertexAIError(
+    ...<3 lines>...
+    )
+litellm.llms.vertex_ai.common_utils.VertexAIError: {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 154, in process_instance
+    info = agent.run(task)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 98, in run
+    self.step()
+    ~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/utils/common.py", line 17, in step
+    return super().step()
+           ~~~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 128, in step
+    return self.execute_actions(self.query())
+                                ~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 149, in query
+    message = self.model.query(self.messages)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 82, in query
+    for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 514, in __iter__
+    do = self.iter(retry_state=retry_state)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 84, in query
+    response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 66, in _query
+    return litellm.completion(
+           ~~~~~~~~~~~~~~~~~~^
+        model=self.config.model_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **(self.config.model_kwargs | kwargs),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py", line 119, in completion
+    return _DISPATCH.run(
+           ~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<3 lines>...
+        native=native_call_hook,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/utils.py", line 2540, in wrapper
+    raise e
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/utils.py", line 2370, in wrapper
+    result = original_function(*args, **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 6735, in completion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2999, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2805, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 1336, in _map_vertex_exception
+    raise BadRequestError(
+    ...<11 lines>...
+    )
+litellm.exceptions.BadRequestError: litellm.BadRequestError: GeminiException BadRequestError - {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+
+2026-12-01 11:24:39,429 - minisweagent - ERROR - Error processing instance saltstack__salt-70667: litellm.BadRequestError: GeminiException BadRequestError - {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4138, in post
+    response: Final = client.post(
+                      ~~~~~~~~~~~^
+        url=url_for(url, body), headers=dict(fresh_headers()), json=dict(body), logging_obj=logging_obj
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py", line 1856, in post
+    _raise_masked_sync_error(e, stream)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py", line 623, in _raise_masked_sync_error
+    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None
+litellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '403 Forbidden' for url 'https://generativelanguage.googleapis.com/v1alpha/models/gemini-4-argon:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 6653, in completion
+    response = _complete_vertex_ai_beta(_dispatch_ctx)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 3946, in _complete_vertex_ai_beta
+    return vertex_chat_completion.completion(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<17 lines>...
+        extra_headers=headers,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4164, in completion
+    _, (sent_body, first_response) = post_with_fresh_cache_sync(data, rebuild, accepted, log_request)
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/context_caching/rejected_cache_retry.py", line 77, in post_with_fresh_cache_sync
+    return body, post(body)
+                 ~~~~^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/rejected_thought_signature_retry.py", line 222, in post_with_accepted_thought_signatures_sync
+    return body, post(body)
+                 ~~~~^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py", line 4144, in post
+    raise VertexAIError(
+    ...<3 lines>...
+    )
+litellm.llms.vertex_ai.common_utils.VertexAIError: {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 154, in process_instance
+    info = agent.run(task)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 98, in run
+    self.step()
+    ~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/utils/common.py", line 17, in step
+    return super().step()
+           ~~~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 128, in step
+    return self.execute_actions(self.query())
+                                ~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/agents/default.py", line 149, in query
+    message = self.model.query(self.messages)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 82, in query
+    for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 514, in __iter__
+    do = self.iter(retry_state=retry_state)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 84, in query
+    response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 66, in _query
+    return litellm.completion(
+           ~~~~~~~~~~~~~~~~~~^
+        model=self.config.model_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **(self.config.model_kwargs | kwargs),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py", line 119, in completion
+    return _DISPATCH.run(
+           ~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+    ...<3 lines>...
+        native=native_call_hook,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/rust_bridge/dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/utils.py", line 2540, in wrapper
+    raise e
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/utils.py", line 2370, in wrapper
+    result = original_function(*args, **kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/main.py", line 6735, in completion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2999, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2805, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 1336, in _map_vertex_exception
+    raise BadRequestError(
+    ...<11 lines>...
+    )
+litellm.exceptions.BadRequestError: litellm.BadRequestError: GeminiException BadRequestError - {
+  "error": {
+    "code": 403,
+    "message": "Request rejected in accordance with our terms of use and policies.",
+    "status": "PERMISSION_DENIED"
+  }
+}
+
+2026-12-01 11:24:39,464 - minisweagent - INFO - Saved trajectory to 'results/gemini-4-argon-all-001/saltstack__salt-70716/saltstack__salt-70716.traj.json'
+2026-12-01 11:24:39,470 - minisweagent - INFO - Saved trajectory to 'results/gemini-4-argon-all-001/saltstack__salt-70667/saltstack__salt-70667.traj.json'
+2026-12-01 11:24:39,473 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-5bfa1eec -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest sleep 2h
+2026-12-01 11:24:39,476 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-450ba2fb -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70912:latest sleep 2h
+2026-12-01 11:24:39,587 - minisweagent.environment - INFO - Started container minisweagent-5bfa1eec with ID 7cd805ebeee38baa938ef8067c0d78fa07f6f1c8766cfe4079b27ead1cb075a5
+2026-12-01 11:24:39,596 - minisweagent.environment - INFO - Started container minisweagent-450ba2fb with ID 0b027161ca42dac9dd358c152c627d14ef4f00f8dcb29c1491c3362920b05186
+2026-12-01 11:27:36,521 - minisweagent - INFO - Cancelling all pending jobs. Press ^C again to exit immediately.

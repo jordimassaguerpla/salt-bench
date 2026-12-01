@@ -1,0 +1,22 @@
+{
+  "saltstack__salt-70667": {
+    "model_name_or_path": "gemini/gemini-2.5-pro",
+    "instance_id": "saltstack__salt-70667",
+    "model_patch": "diff --git a/salt/modules/mount.py b/salt/modules/mount.py\nindex 0804542..cb4ed10 100644\n--- a/salt/modules/mount.py\n+++ b/salt/modules/mount.py\n@@ -808,12 +808,11 @@ def set_fstab(\n     if isinstance(opts, list):\n         opts = \",\".join(opts)\n \n-    # preserve arguments for updating\n     entry_args = {\n-        \"name\": name,\n-        \"device\": device.replace(\"\\\\ \", \"\\\\040\"),\n+        \"name\": name.replace(\" \", \"\\\\040\").replace(\"\\t\", \"\\\\011\"),\n+        \"device\": device.replace(\" \", \"\\\\040\").replace(\"\\t\", \"\\\\011\"),\n         \"fstype\": fstype,\n-        \"opts\": opts.replace(\"\\\\ \", \"\\\\040\"),\n+        \"opts\": opts.replace(\" \", \"\\\\040\").replace(\"\\t\", \"\\\\011\"),\n         \"dump\": dump,\n         \"pass_num\": pass_num,\n     }\n"
+  },
+  "saltstack__salt-70716": {
+    "model_name_or_path": "gemini/gemini-2.5-pro",
+    "instance_id": "saltstack__salt-70716",
+    "model_patch": "diff --git a/salt/utils/saltclass.py b/salt/utils/saltclass.py\nindex dde313a..0e85633 100644\n--- a/salt/utils/saltclass.py\n+++ b/salt/utils/saltclass.py\n@@ -126,7 +126,7 @@ def dict_merge(a, b, path=None):\n                     b[key].pop(0)\n                     a[key] = b[key]\n                 else:\n-                    a[key].extend(b[key])\n+                    a[key].extend(list(b[key]))\n             elif isinstance(a[key], dict) and isinstance(b[key], dict):\n                 dict_merge(a[key], b[key], path + [str(key)])\n             elif a[key] == b[key]:\n"
+  },
+  "saltstack__salt-70770": {
+    "model_name_or_path": "gemini/gemini-2.5-pro",
+    "instance_id": "saltstack__salt-70770",
+    "model_patch": "diff --git a/salt/modules/xml.py b/salt/modules/xml.py\nindex 574ca62..a8e986d 100644\n--- a/salt/modules/xml.py\n+++ b/salt/modules/xml.py\n@@ -57,7 +57,7 @@ def set_value(file, element, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     relement.text = str(value)\n-    root.write(file)\n+    root.write(file, encoding='utf-8', xml_declaration=True)\n     return True\n \n \n@@ -97,5 +97,5 @@ def set_attribute(file, element, key, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     element.set(key, str(value))\n-    root.write(file)\n+    root.write(file, encoding='utf-8', xml_declaration=True)\n     return True\n"
+  },
+  "saltstack__salt-70912": {
+    "model_name_or_path": "gemini/gemini-2.5-pro",
+    "instance_id": "saltstack__salt-70912",
+    "model_patch": "diff --git a/salt/modules/kernelpkg_linux_apt.py b/salt/modules/kernelpkg_linux_apt.py\nindex 8d18ef2..faa0fba 100644\n--- a/salt/modules/kernelpkg_linux_apt.py\n+++ b/salt/modules/kernelpkg_linux_apt.py\n@@ -83,7 +83,7 @@ def latest_available():\n     if result == \"\":\n         return latest_installed()\n \n-    version = re.match(r\"^(\\d+\\.\\d+\\.\\d+)\\.(\\d+)\", result)\n+    version = re.match(r\"^(\\d+\\.\\d+\\.\\d+)[\\-\\.](\\d+)\", result)\n     return f\"{version.group(1)}-{version.group(2)}-{_kernel_type()}\"\n \n \n"
+  }
+}

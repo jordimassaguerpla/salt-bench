@@ -1,0 +1,65 @@
+diff --git a/changelog/67939.fixed.md b/changelog/67939.fixed.md
+new file mode 100644
+index 000000000000..c655890b747b
+--- /dev/null
++++ b/changelog/67939.fixed.md
+@@ -0,0 +1,1 @@
++Fixed xml.set_value and xml.set_attribute dropping the XML declaration from the file when rewriting it.
+diff --git a/salt/modules/xml.py b/salt/modules/xml.py
+index 574ca62af7ce..bd4944c6c9db 100644
+--- a/salt/modules/xml.py
++++ b/salt/modules/xml.py
+@@ -5,8 +5,11 @@
+ """
+ 
+ import logging
++import re
+ import xml.etree.ElementTree as ET
+ 
++import salt.utils.files
++
+ log = logging.getLogger(__name__)
+ 
+ 
+@@ -21,6 +24,25 @@ def __virtual__():
+     return __virtualname__
+ 
+ 
++def _write(tree, file):
++    """
++    Write the tree back to ``file``, keeping the XML declaration (and its
++    encoding) if the original file had one.
++    """
++    with salt.utils.files.fopen(file, "rb") as fh:
++        head = fh.read(256)
++    declaration = re.match(rb"(?:\xef\xbb\xbf)?\s*<\?xml\s.*?\?>", head, re.DOTALL)
++    if not declaration:
++        tree.write(file)
++        return
++    encoding = re.search(rb"encoding\s*=\s*[\"']([^\"']+)[\"']", declaration.group(0))
++    tree.write(
++        file,
++        encoding=encoding.group(1).decode("ascii") if encoding else "UTF-8",
++        xml_declaration=True,
++    )
++
++
+ def get_value(file, element):
+     """
+     Returns the value of the matched xpath element
+@@ -57,7 +79,7 @@ def set_value(file, element, value):
+         log.error("Unable to find element matching %s", element)
+         return False
+     relement.text = str(value)
+-    root.write(file)
++    _write(root, file)
+     return True
+ 
+ 
+@@ -97,5 +119,5 @@ def set_attribute(file, element, key, value):
+         log.error("Unable to find element matching %s", element)
+         return False
+     element.set(key, str(value))
+-    root.write(file)
++    _write(root, file)
+     return True

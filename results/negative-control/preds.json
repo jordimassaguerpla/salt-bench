@@ -1,0 +1,22 @@
+[
+  {
+    "instance_id": "saltstack__salt-70667",
+    "model_name_or_path": "negative-control",
+    "model_patch": "diff --git a/salt/modules/mount.py b/salt/modules/mount.py\nindex 0804542..378afa8 100644\n--- a/salt/modules/mount.py\n+++ b/salt/modules/mount.py\n@@ -2026,3 +2026,5 @@ def get_device_from_path(path):\n     mount = get_mount_from_path(path)\n     mounts = active()\n     return mounts.get(mount, {}).get(\"device\")\n+\n+# Negative control\n"
+  },
+  {
+    "instance_id": "saltstack__salt-70716",
+    "model_name_or_path": "negative-control",
+    "model_patch": "diff --git a/salt/utils/saltclass.py b/salt/utils/saltclass.py\nindex dde313a..6bdb777 100644\n--- a/salt/utils/saltclass.py\n+++ b/salt/utils/saltclass.py\n@@ -457,3 +457,5 @@ def get_tops(minion_id, salt_data):\n     tops_dict[environment] = states_list\n \n     return tops_dict\n+\n+# Negative control\n"
+  },
+  {
+    "instance_id": "saltstack__salt-70770",
+    "model_name_or_path": "negative-control",
+    "model_patch": "diff --git a/salt/modules/xml.py b/salt/modules/xml.py\nindex 574ca62..38dd999 100644\n--- a/salt/modules/xml.py\n+++ b/salt/modules/xml.py\n@@ -99,3 +99,5 @@ def set_attribute(file, element, key, value):\n     element.set(key, str(value))\n     root.write(file)\n     return True\n+\n+# Negative control\n"
+  },
+  {
+    "instance_id": "saltstack__salt-70912",
+    "model_name_or_path": "negative-control",
+    "model_patch": "diff --git a/salt/modules/kernelpkg_linux_apt.py b/salt/modules/kernelpkg_linux_apt.py\nindex 8d18ef2..cc14766 100644\n--- a/salt/modules/kernelpkg_linux_apt.py\n+++ b/salt/modules/kernelpkg_linux_apt.py\n@@ -271,3 +271,5 @@ def _cmp_version(item1, item2):\n     if vers1 > vers2:\n         return 1\n     return 0\n+\n+# Negative control\n"
+  }
+]

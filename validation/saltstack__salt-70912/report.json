@@ -1,0 +1,49 @@
+{
+  "instance_id": "saltstack__salt-70912",
+  "base_commit": "c955ae493ce33bca359e37248a993e2c38371a63",
+  "image": "salt-bench:70912",
+  "accepted": true,
+  "test_files": [
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py"
+  ],
+  "before_exit_code": 1,
+  "before": {
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_empty_result_fallback": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bookworm_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_noble_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bullseye_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_jammy_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_security_update_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_complex_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_backport_format": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_malformed_version_fallback": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_original_error_reproduction": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1-Debian 12 Bookworm]": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.8.0-45-generic-Ubuntu 24.04 Noble]": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.0-18-amd64-Debian 11 Bullseye]": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.2.0-37-generic-Ubuntu 23.04 Lunar]": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[5.15.0-91-generic-Ubuntu 22.04 Jammy]": "FAILED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1+deb12u1-Debian security update]": "FAILED"
+  },
+  "after_exit_code": 0,
+  "after": {
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bookworm_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_noble_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bullseye_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_jammy_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_security_update_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_complex_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_backport_format": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_empty_result_fallback": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_malformed_version_fallback": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_original_error_reproduction": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1-Debian 12 Bookworm]": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.8.0-45-generic-Ubuntu 24.04 Noble]": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.0-18-amd64-Debian 11 Bullseye]": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.2.0-37-generic-Ubuntu 23.04 Lunar]": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[5.15.0-91-generic-Ubuntu 22.04 Jammy]": "PASSED",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1+deb12u1-Debian security update]": "PASSED"
+  },
+  "FAIL_TO_PASS": 15,
+  "PASS_TO_PASS": 1
+}

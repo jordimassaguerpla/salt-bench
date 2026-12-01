@@ -1,0 +1,45 @@
+{
+    "total_instances": 4,
+    "submitted_instances": 4,
+    "completed_instances": 4,
+    "resolved_instances": 4,
+    "unresolved_instances": 0,
+    "infra_failure_instances": 0,
+    "ambiguous_failure_instances": 0,
+    "empty_patch_instances": 0,
+    "error_instances": 0,
+    "completed_ids": [
+        "saltstack__salt-70667",
+        "saltstack__salt-70716",
+        "saltstack__salt-70770",
+        "saltstack__salt-70912"
+    ],
+    "incomplete_ids": [],
+    "empty_patch_ids": [],
+    "submitted_ids": [
+        "saltstack__salt-70667",
+        "saltstack__salt-70716",
+        "saltstack__salt-70770",
+        "saltstack__salt-70912"
+    ],
+    "resolved_ids": [
+        "saltstack__salt-70667",
+        "saltstack__salt-70716",
+        "saltstack__salt-70770",
+        "saltstack__salt-70912"
+    ],
+    "unresolved_ids": [],
+    "infra_failure_ids": [],
+    "ambiguous_failure_ids": [],
+    "failure_reasons": {},
+    "error_ids": [],
+    "schema_version": 2,
+    "unstopped_instances": 0,
+    "unstopped_containers": [],
+    "unremoved_images": [
+        "swebench/sweb.eval.x86_64.saltstack_1776_salt-70667:latest",
+        "swebench/sweb.eval.x86_64.saltstack_1776_salt-70716:latest",
+        "swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest",
+        "swebench/sweb.eval.x86_64.saltstack_1776_salt-70912:latest"
+    ]
+}

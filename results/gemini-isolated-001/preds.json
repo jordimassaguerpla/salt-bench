@@ -1,0 +1,7 @@
+{
+  "saltstack__salt-70770": {
+    "model_name_or_path": "gemini/gemini-2.5-flash",
+    "instance_id": "saltstack__salt-70770",
+    "model_patch": "diff --git a/salt/modules/xml.py b/salt/modules/xml.py\nindex 574ca62..5e6c119 100644\n--- a/salt/modules/xml.py\n+++ b/salt/modules/xml.py\n@@ -57,7 +57,7 @@ def set_value(file, element, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     relement.text = str(value)\n-    root.write(file)\n+    root.write(file, xml_declaration=True, encoding='UTF-8')\n     return True\n \n \n@@ -97,5 +97,5 @@ def set_attribute(file, element, key, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     element.set(key, str(value))\n-    root.write(file)\n+    root.write(file, xml_declaration=True, encoding='UTF-8')\n     return True\n"
+  }
+}

@@ -1,0 +1,15 @@
+2026-12-01 12:07:41,471 - minisweagent - INFO - Loading dataset ./data/salt-bench, split test...
+2026-12-01 12:07:41,490 - minisweagent - INFO - Running on 4 instances...
+2026-12-01 12:07:41,491 - minisweagent - INFO - Building agent config from specs: ['swebench.yaml', 'configs/salt-bench.yaml']
+2026-12-01 12:07:41,502 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-a3f4ef33 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70716:latest sleep 2h
+2026-12-01 12:07:41,504 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-737706bb -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70667:latest sleep 2h
+2026-12-01 12:07:41,658 - minisweagent.environment - INFO - Started container minisweagent-a3f4ef33 with ID 67d5470a1ccc58904ff152175e4b3d7f70f705736a96c054d2f5ace44ccc37a2
+2026-12-01 12:07:41,667 - minisweagent.environment - INFO - Started container minisweagent-737706bb with ID 12c5fcb424dbc4f2b67cfd07fdae86ef708b24500744dfcb911f15c38e222c5c
+2026-12-01 12:09:32,905 - minisweagent - INFO - Saved trajectory to 'results/gemini-2.5-pro-all-002/saltstack__salt-70667/saltstack__salt-70667.traj.json'
+2026-12-01 12:09:32,909 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-0689210c -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest sleep 2h
+2026-12-01 12:09:33,063 - minisweagent.environment - INFO - Started container minisweagent-0689210c with ID 1bd36bb76e164d1537c60ff86992f829fdfe2c97af6137d176430c53bc8e664f
+2026-12-01 12:10:09,031 - minisweagent - INFO - Saved trajectory to 'results/gemini-2.5-pro-all-002/saltstack__salt-70716/saltstack__salt-70716.traj.json'
+2026-12-01 12:10:09,035 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-b3078fe7 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70912:latest sleep 2h
+2026-12-01 12:10:09,194 - minisweagent.environment - INFO - Started container minisweagent-b3078fe7 with ID d8990ffbd4302b83e7a1e2fe35a00e57f79496b5a53e969883f7174a56f07b54
+2026-12-01 12:10:23,949 - minisweagent - INFO - Saved trajectory to 'results/gemini-2.5-pro-all-002/saltstack__salt-70770/saltstack__salt-70770.traj.json'
+2026-12-01 12:10:38,694 - minisweagent - INFO - Saved trajectory to 'results/gemini-2.5-pro-all-002/saltstack__salt-70912/saltstack__salt-70912.traj.json'

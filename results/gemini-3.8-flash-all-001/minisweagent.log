@@ -1,0 +1,28 @@
+2026-12-01 00:58:15,560 - minisweagent - INFO - Loading dataset ./data/salt-bench, split test...
+2026-12-01 00:58:15,593 - minisweagent - INFO - Running on 4 instances...
+2026-12-01 00:58:15,594 - minisweagent - INFO - Building agent config from specs: ['swebench.yaml', 'configs/salt-bench.yaml']
+2026-12-01 00:58:15,620 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-0580cca4 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70716:latest sleep 2h
+2026-12-01 00:58:15,624 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-04566a99 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70667:latest sleep 2h
+2026-12-01 00:58:15,831 - minisweagent.environment - INFO - Started container minisweagent-04566a99 with ID 3b17d94fc74daacef6182644380a0cb87962801d6e9973ee7647c95096335067
+2026-12-01 00:58:15,841 - minisweagent.environment - INFO - Started container minisweagent-0580cca4 with ID 717bf7868a413896f267912790d4a81f5834a0bf8568ab929bf3fd5d5762dd2f
+2026-12-01 01:07:00,610 - minisweagent - INFO - Saved trajectory to 'results/gemini-3.8-flash-all-001/saltstack__salt-70716/saltstack__salt-70716.traj.json'
+2026-12-01 01:07:00,616 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-1d5e1f66 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest sleep 2h
+2026-12-01 01:07:00,807 - minisweagent.environment - INFO - Started container minisweagent-1d5e1f66 with ID 177010edbc7feb58ae1e32978e2f86932fa592510ffd0d7ba372367dced15526
+2026-12-01 11:00:48,920 - minisweagent - INFO - Cancelling all pending jobs. Press ^C again to exit immediately.
+2026-12-01 11:01:10,349 - minisweagent - INFO - Loading dataset ./data/salt-bench, split test...
+2026-12-01 11:01:10,382 - minisweagent - INFO - Skipping 1 existing instances
+2026-12-01 11:01:10,382 - minisweagent - INFO - Running on 3 instances...
+2026-12-01 11:01:10,383 - minisweagent - INFO - Building agent config from specs: ['swebench.yaml', 'configs/salt-bench.yaml']
+2026-12-01 11:01:10,407 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-98fa837f -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest sleep 2h
+2026-12-01 11:01:10,410 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-9a58c439 -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70667:latest sleep 2h
+2026-12-01 11:01:10,592 - minisweagent.environment - INFO - Started container minisweagent-9a58c439 with ID e4e7d48fd4ceaeef4730feb081357a09e4adf2ffecd366277a03f6efe07b5ede
+2026-12-01 11:01:10,599 - minisweagent.environment - INFO - Started container minisweagent-98fa837f with ID 6431eeb6c2ab8a682b42b1619d1ef2a1d652fda8f7fd97ebf1a114399ad29c62
+2026-12-01 11:14:09,716 - minisweagent - INFO - Saved trajectory to 'results/gemini-3.8-flash-all-001/saltstack__salt-70770/saltstack__salt-70770.traj.json'
+2026-12-01 11:14:09,719 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-d9e29a9f -w /testbed --rm --network none --pull never docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70912:latest sleep 2h
+2026-12-01 11:14:09,885 - minisweagent.environment - INFO - Started container minisweagent-d9e29a9f with ID 0b91db5c595b77a9935d29da3e17d7cd3b1f3ed3877688695305dbac6524db46
+2026-12-01 11:18:09,725 - minisweagent - INFO - Saved trajectory to 'results/gemini-3.8-flash-all-001/saltstack__salt-70667/saltstack__salt-70667.traj.json'
+2026-12-01 11:19:44,440 - minisweagent - INFO - Saved trajectory to 'results/gemini-3.8-flash-all-001/saltstack__salt-70912/saltstack__salt-70912.traj.json'
+2026-12-01 11:34:09,490 - minisweagent - INFO - Loading dataset ./data/salt-bench, split test...
+2026-12-01 11:34:09,510 - minisweagent - INFO - Skipping 4 existing instances
+2026-12-01 11:34:09,510 - minisweagent - INFO - Running on 0 instances...
+2026-12-01 11:34:09,511 - minisweagent - INFO - Building agent config from specs: ['swebench.yaml', 'configs/salt-bench.yaml']

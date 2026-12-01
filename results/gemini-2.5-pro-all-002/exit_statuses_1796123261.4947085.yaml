@@ -1,0 +1,6 @@
+instances_by_exit_status:
+    Submitted:
+    - saltstack__salt-70667
+    - saltstack__salt-70716
+    - saltstack__salt-70770
+    - saltstack__salt-70912

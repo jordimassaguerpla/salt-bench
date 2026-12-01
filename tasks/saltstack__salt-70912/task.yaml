@@ -1,0 +1,10 @@
+instance_id: saltstack__salt-70912
+repo: saltstack/salt
+version: '1'
+base_commit: c955ae493ce33bca359e37248a993e2c38371a63
+split: test
+datasets:
+- salt-bench
+image: swebench/sweb.eval.x86_64.saltstack_1776_salt-70912:latest
+log_parser: parse_log_pytest_v2
+eval_type: pass_and_fail

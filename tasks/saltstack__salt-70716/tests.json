@@ -1,0 +1,14 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_class_list_override_70022",
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_merged_list_has_no_duplicates_70022"
+  ],
+  "PASS_TO_PASS": [
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_empty_list_key_absent_50755",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_deeper_nesting_50755",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_key_present_50755",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_single_class_50755",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_extend_key_present_50755",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_list_key_absent_no_marker_50755"
+  ]
+}

@@ -1,0 +1,4 @@
+instances_by_exit_status:
+    BadRequestError:
+    - saltstack__salt-70716
+    - saltstack__salt-70667

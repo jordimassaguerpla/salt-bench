@@ -1,0 +1,126 @@
+>>>>> Start Test Output
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+max open files: soft=1048576; hard=1048576
+salt-transport: zeromq
+rootdir: /testbed
+configfile: pytest.ini
+plugins: flaky-3.8.1, salt-factories-1.0.5, timeout-2.4.0, shell-utilities-1.9.7, custom-exit-code-0.3.0, subtests-0.15.0, skip-markers-1.5.2, anyio-4.12.1, helpers-namespace-2021.12.29, pyfakefs-6.0.0, pytest_httpserver-1.1.3, benchmark-5.2.3, system-statistics-1.0.2
+collected 8 items
+
+tests/pytests/unit/utils/test_saltclass.py ......FF                      [100%]
+
+=================================== FAILURES ===================================
+_____________ test_get_pillars_merged_list_has_no_duplicates_70022 _____________
+
+saltclass_tree = <function saltclass_tree.<locals>._write at 0x7f0984dd5580>
+
+    def test_get_pillars_merged_list_has_no_duplicates_70022(saltclass_tree):
+        """
+        Merging class pillars into __pillar__ must not alter the class definitions
+        that are merged again to build the final pillars. Otherwise the entries of
+        the second class show up twice.
+        """
+        salt_data = saltclass_tree(
+            {
+                "test1": """
+                pillars:
+                  data:
+                    - data 1 from test1
+                    - data 2 from test1
+                """,
+                "test2": """
+                pillars:
+                  data:
+                    - data 1 from test2
+                    - data 2 from test2
+                """,
+            },
+            """
+            environment: base
+    
+            classes:
+              - test1
+              - test2
+            """,
+        )
+    
+>       assert saltclass.get_pillars("minion", salt_data)["data"] == [
+            "data 1 from test1",
+            "data 2 from test1",
+            "data 1 from test2",
+            "data 2 from test2",
+        ]
+E       AssertionError: assert ['data 1 from...2 from test2'] == ['data 1 from...2 from test2']
+E         
+E         Left contains 2 more items, first extra item: 'data 1 from test2'
+E         Use -v to get more diff
+
+tests/pytests/unit/utils/test_saltclass.py:125: AssertionError
+__________________ test_get_pillars_class_list_override_70022 __________________
+
+saltclass_tree = <function saltclass_tree.<locals>._write at 0x7f0984dd59e0>
+
+    def test_get_pillars_class_list_override_70022(saltclass_tree):
+        """
+        Merging class pillars into __pillar__ must not strip a '^' marker from the
+        class definition, or the final merge turns the override into an extend.
+        """
+        salt_data = saltclass_tree(
+            {
+                "test1": """
+                pillars:
+                  data:
+                    - from test1
+                """,
+                "test2": """
+                pillars:
+                  data:
+                    - ^
+                    - from test2
+                """,
+                "test3": """
+                pillars:
+                  data:
+                    - from test3
+                """,
+            },
+            """
+            classes:
+              - test1
+              - test2
+              - test3
+            """,
+        )
+    
+>       assert saltclass.get_pillars("minion", salt_data)["data"] == [
+            "from test2",
+            "from test3",
+        ]
+E       AssertionError: assert ['from test1'... 'from test3'] == ['from test2', 'from test3']
+E         
+E         At index 0 diff: 'from test1' != 'from test2'
+E         Left contains 2 more items, first extra item: 'from test3'
+E         Use -v to get more diff
+
+tests/pytests/unit/utils/test_saltclass.py:165: AssertionError
+=============================== warnings summary ===============================
+tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_single_class_50755
+  /testbed/tests/pytests/unit/conftest.py:119: DeprecationWarning: There is no current event loop
+    current = asyncio.get_event_loop_policy().get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_single_class_50755
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_deeper_nesting_50755
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_key_present_50755
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_list_key_absent_no_marker_50755
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_empty_list_key_absent_50755
+PASSED tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_extend_key_present_50755
+FAILED tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_merged_list_has_no_duplicates_70022
+FAILED tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_class_list_override_70022
+==================== 2 failed, 6 passed, 1 warning in 1.12s ====================
+>>>>> End Test Output
+>>>>> Test Exit Code: 1

@@ -1,0 +1,57 @@
+diff --git a/changelog/66907.fixed.md b/changelog/66907.fixed.md
+new file mode 100644
+index 000000000000..8b5d2dc7b224
+--- /dev/null
++++ b/changelog/66907.fixed.md
+@@ -0,0 +1,1 @@
++`mount.set_fstab`, and so the `mount.fstab_present` state, now escapes spaces and tabs in the name, device and options of an fstab entry as `\040` and `\011` so the line can be parsed
+diff --git a/salt/modules/mount.py b/salt/modules/mount.py
+index 080454296781..0d8da31ff31f 100644
+--- a/salt/modules/mount.py
++++ b/salt/modules/mount.py
+@@ -247,6 +247,16 @@ def _resolve_user_group_names(opts):
+     return opts
+ 
+ 
++def _escape_fstab_field(value):
++    """
++    Escape the whitespace in a value destined for an fstab field. Fields are
++    whitespace separated, so a space must be written as ``\\040`` and a tab as
++    ``\\011`` or the line cannot be parsed. A backslash followed by a space is
++    accepted as an already-escaped space.
++    """
++    return value.replace("\\ ", "\\040").replace(" ", "\\040").replace("\t", "\\011")
++
++
+ def active(extended=False):
+     """
+     List the active mounts.
+@@ -810,10 +820,10 @@ def set_fstab(
+ 
+     # preserve arguments for updating
+     entry_args = {
+-        "name": name,
+-        "device": device.replace("\\ ", "\\040"),
++        "name": _escape_fstab_field(name),
++        "device": _escape_fstab_field(device),
+         "fstype": fstype,
+-        "opts": opts.replace("\\ ", "\\040"),
++        "opts": _escape_fstab_field(opts),
+         "dump": dump,
+         "pass_num": pass_num,
+     }
+diff --git a/salt/states/mount.py b/salt/states/mount.py
+index 6b56290ec0f1..d2c729d6e0eb 100644
+--- a/salt/states/mount.py
++++ b/salt/states/mount.py
+@@ -1145,6 +1145,10 @@ def fstab_present(
+     fs_file
+         Mount point (target) for the filesystem.
+ 
++        Spaces and tabs in ``name``, ``fs_file`` and ``fs_mntops`` are escaped
++        automatically (as ``\\040`` and ``\\011``) when the entry is written, so
++        write them as plain characters.
++
+     fs_vfstype
+         The type of the filesystem (e.g. ext4, xfs, btrfs, ...)
+ 

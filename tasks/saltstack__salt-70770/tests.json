@@ -1,0 +1,19 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_attribute-<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_attribute-<?xml version=\"1.0\" encoding=\"UTF-8\"?>]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_attribute-<?xml version=\"1.0\"?>]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_value-<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_value-<?xml version=\"1.0\" encoding=\"UTF-8\"?>]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_preserves_xml_declaration[set_value-<?xml version=\"1.0\"?>]"
+  ],
+  "PASS_TO_PASS": [
+    "tests/pytests/unit/modules/test_xml.py::test_get_attribute",
+    "tests/pytests/unit/modules/test_xml.py::test_get_value",
+    "tests/pytests/unit/modules/test_xml.py::test_set_attribute",
+    "tests/pytests/unit/modules/test_xml.py::test_set_does_not_add_xml_declaration[set_attribute]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_does_not_add_xml_declaration[set_value]",
+    "tests/pytests/unit/modules/test_xml.py::test_set_value"
+  ]
+}
+

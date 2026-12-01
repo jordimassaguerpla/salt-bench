@@ -1,0 +1,11 @@
+{
+  "instance_id": "saltstack__salt-70708",
+  "base_commit": "e906b70217526291a632ca083434d412becfdade",
+  "image": "salt-bench:70708",
+  "accepted": false,
+  "test_files": [
+    "tests/pytests/unit/fileserver/test_prefix_matching.py"
+  ],
+  "before_exit_code": 2,
+  "error": "Unexpected pytest exit code: 2"
+}

@@ -1,0 +1,6 @@
+2026-11-30 13:43:12,806 - minisweagent - INFO - Loading dataset ./data, split test...
+2026-11-30 13:43:12,839 - minisweagent - INFO - Running on 1 instances...
+2026-11-30 13:43:12,840 - minisweagent - INFO - Building agent config from specs: ['/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/config/benchmarks/swebench.yaml']
+2026-11-30 13:43:17,085 - minisweagent.environment - DEBUG - Starting container with command: docker run -d --name minisweagent-599334ff -w /testbed --rm docker.io/swebench/sweb.eval.x86_64.saltstack_1776_salt-70770:latest sleep 2h
+2026-11-30 13:43:17,292 - minisweagent.environment - INFO - Started container minisweagent-599334ff with ID e41c78fbaaff400a625082fd92e1794b8dc34790772925db929ed51b209d75d2
+2026-11-30 13:43:38,672 - minisweagent - INFO - Saved trajectory to 'results/ssl-debug-001/saltstack__salt-70770/saltstack__salt-70770.traj.json'

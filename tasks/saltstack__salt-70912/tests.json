@@ -1,0 +1,22 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_backport_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[5.15.0-91-generic-Ubuntu 22.04 Jammy]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.0-18-amd64-Debian 11 Bullseye]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1+deb12u1-Debian security update]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1-Debian 12 Bookworm]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.2.0-37-generic-Ubuntu 23.04 Lunar]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.8.0-45-generic-Ubuntu 24.04 Noble]",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bookworm_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bullseye_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_security_update_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_malformed_version_fallback",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_original_error_reproduction",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_complex_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_jammy_format",
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_noble_format"
+  ],
+  "PASS_TO_PASS": [
+    "tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_empty_result_fallback"
+  ]
+}

@@ -1,0 +1,40 @@
+>>>>> Start Test Output
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+max open files: soft=1048576; hard=1048576
+salt-transport: zeromq
+rootdir: /testbed
+configfile: pytest.ini
+plugins: flaky-3.8.1, salt-factories-1.0.5, timeout-2.4.0, shell-utilities-1.9.7, custom-exit-code-0.3.0, subtests-0.15.0, skip-markers-1.5.2, anyio-4.12.1, helpers-namespace-2021.12.29, hypothesis-6.130.13, pyfakefs-6.0.0, pytest_httpserver-1.1.3, benchmark-5.2.3, system-statistics-1.0.2
+collected 16 items
+
+tests/pytests/unit/modules/test_kernelpkg_linux_apt.py ................  [100%]
+
+=============================== warnings summary ===============================
+tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bookworm_format
+  /testbed/tests/pytests/unit/conftest.py:119: DeprecationWarning: There is no current event loop
+    current = asyncio.get_event_loop_policy().get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bookworm_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_noble_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_bullseye_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_jammy_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_debian_security_update_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_ubuntu_complex_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_backport_format
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_empty_result_fallback
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_malformed_version_fallback
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_original_error_reproduction
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1-Debian 12 Bookworm]
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.8.0-45-generic-Ubuntu 24.04 Noble]
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.0-18-amd64-Debian 11 Bullseye]
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.2.0-37-generic-Ubuntu 23.04 Lunar]
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[5.15.0-91-generic-Ubuntu 22.04 Jammy]
+PASSED tests/pytests/unit/modules/test_kernelpkg_linux_apt.py::test_issue_68204_comprehensive_format_validation[6.1.147-1+deb12u1-Debian security update]
+======================== 16 passed, 1 warning in 1.88s =========================
+>>>>> End Test Output
+>>>>> Test Exit Code: 0

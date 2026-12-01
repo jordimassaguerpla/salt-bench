@@ -1,0 +1,7 @@
+environment:
+  run_args:
+    - "--rm"
+    - "--network"
+    - "none"
+    - "--pull"
+    - "never"

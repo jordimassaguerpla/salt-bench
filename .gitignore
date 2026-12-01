@@ -1,0 +1,39 @@
+# Python and uv
+.venv/
+.uv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.venv/config
+
+# Local models
+mini-coder-1.7b/
+mini-coder-4b/
+models/
+*.safetensors
+*.gguf
+*.incomplete
+
+# Generated execution logs
+/logs/
+
+# IDE
+.vscode/
+.idea/
+
+
+# Build artifacts
+wheels/
+
+# Model conversion tools
+/llama.cpp/

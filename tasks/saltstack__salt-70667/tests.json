@@ -1,0 +1,40 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escaped_entry_is_parseable",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/mnt/data-//server/share name-defaults-//server/share\\\\040name\\t\\t/mnt/data\\text4\\tdefaults\\t0 0\\n]",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/mnt/data-/dev/sda1-defaults,fsname=my fs-/dev/sda1\\t\\t/mnt/data\\text4\\tdefaults,fsname=my\\\\040fs\\t0 0\\n]",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/mnt/tab\\there-/dev/sda1-defaults-/dev/sda1\\t\\t/mnt/tab\\\\011here\\text4\\tdefaults\\t0 0\\n]",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/tmp/backslash\\\\ space-/dev/sda1-defaults-/dev/sda1\\t\\t/tmp/backslash\\\\040space\\text4\\tdefaults\\t0 0\\n]",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/tmp/some directory with spaces-/dev/sda1-defaults-/dev/sda1\\t\\t/tmp/some\\\\040directory\\\\040with\\\\040spaces\\text4\\tdefaults\\t0 0\\n]"
+  ],
+  "PASS_TO_PASS": [
+    "tests/pytests/unit/modules/test_mount.py::test_active",
+    "tests/pytests/unit/modules/test_mount.py::test_automaster",
+    "tests/pytests/unit/modules/test_mount.py::test_filesystems",
+    "tests/pytests/unit/modules/test_mount.py::test_fstab",
+    "tests/pytests/unit/modules/test_mount.py::test_fstab_entry_ignores_opt_ordering",
+    "tests/pytests/unit/modules/test_mount.py::test_get_device_from_path",
+    "tests/pytests/unit/modules/test_mount.py::test_get_mount_from_path",
+    "tests/pytests/unit/modules/test_mount.py::test_is_fuse_exec",
+    "tests/pytests/unit/modules/test_mount.py::test_is_mounted",
+    "tests/pytests/unit/modules/test_mount.py::test_mount",
+    "tests/pytests/unit/modules/test_mount.py::test_remount_already_mounted_no_fstype",
+    "tests/pytests/unit/modules/test_mount.py::test_remount_already_mounted_with_fstype",
+    "tests/pytests/unit/modules/test_mount.py::test_remount_non_mounted",
+    "tests/pytests/unit/modules/test_mount.py::test_rm_automaster",
+    "tests/pytests/unit/modules/test_mount.py::test_rm_filesystems",
+    "tests/pytests/unit/modules/test_mount.py::test_rm_fstab",
+    "tests/pytests/unit/modules/test_mount.py::test_set_automaster",
+    "tests/pytests/unit/modules/test_mount.py::test_set_filesystems",
+    "tests/pytests/unit/modules/test_mount.py::test_set_filesystems_with_data",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_ceph_special_filesystem",
+    "tests/pytests/unit/modules/test_mount.py::test_set_fstab_escapes_whitespace[/tmp/already\\\\040escaped-/dev/sda1-defaults-/dev/sda1\\t\\t/tmp/already\\\\040escaped\\text4\\tdefaults\\t0 0\\n]",
+    "tests/pytests/unit/modules/test_mount.py::test_swapoff",
+    "tests/pytests/unit/modules/test_mount.py::test_swapon",
+    "tests/pytests/unit/modules/test_mount.py::test_swaps",
+    "tests/pytests/unit/modules/test_mount.py::test_umount",
+    "tests/pytests/unit/modules/test_mount.py::test_umount_lazy_true",
+    "tests/pytests/unit/modules/test_mount.py::test_vfstab"
+  ]
+}

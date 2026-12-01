@@ -1,0 +1,22 @@
+{
+  "saltstack__salt-70716": {
+    "model_name_or_path": "gemini/gemini-2.5-flash",
+    "instance_id": "saltstack__salt-70716",
+    "model_patch": "diff --git a/salt/utils/saltclass.py b/salt/utils/saltclass.py\nindex dde313a..c9f33ad 100644\n--- a/salt/utils/saltclass.py\n+++ b/salt/utils/saltclass.py\n@@ -126,7 +126,7 @@ def dict_merge(a, b, path=None):\n                     b[key].pop(0)\n                     a[key] = b[key]\n                 else:\n-                    a[key].extend(b[key])\n+                    a[key] = list(OrderedDict.fromkeys(a[key] + b[key]))\n             elif isinstance(a[key], dict) and isinstance(b[key], dict):\n                 dict_merge(a[key], b[key], path + [str(key)])\n             elif a[key] == b[key]:\n"
+  },
+  "saltstack__salt-70770": {
+    "model_name_or_path": "gemini/gemini-2.5-flash",
+    "instance_id": "saltstack__salt-70770",
+    "model_patch": "diff --git a/salt/modules/xml.py b/salt/modules/xml.py\nindex 574ca62..5e6c119 100644\n--- a/salt/modules/xml.py\n+++ b/salt/modules/xml.py\n@@ -57,7 +57,7 @@ def set_value(file, element, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     relement.text = str(value)\n-    root.write(file)\n+    root.write(file, xml_declaration=True, encoding='UTF-8')\n     return True\n \n \n@@ -97,5 +97,5 @@ def set_attribute(file, element, key, value):\n         log.error(\"Unable to find element matching %s\", element)\n         return False\n     element.set(key, str(value))\n-    root.write(file)\n+    root.write(file, xml_declaration=True, encoding='UTF-8')\n     return True\n"
+  },
+  "saltstack__salt-70667": {
+    "model_name_or_path": "gemini/gemini-2.5-flash",
+    "instance_id": "saltstack__salt-70667",
+    "model_patch": "diff --git a/salt/modules/mount.py b/salt/modules/mount.py\nindex 0804542..cf4193b 100644\n--- a/salt/modules/mount.py\n+++ b/salt/modules/mount.py\n@@ -321,7 +321,15 @@ class _fstab_entry:\n \n     @classmethod\n     def dict_to_line(cls, entry):\n-        return cls.fstab_format.format(**entry)\n+        def _escape_fstab_field(field):\n+            field = field.replace(\" \", \"\\040\")\n+            field = field.replace(\"\\t\", \"\\011\")\n+            return field\n+\n+        escaped_entry = entry.copy()\n+        escaped_entry[\"name\"] = _escape_fstab_field(entry[\"name\"])\n+        escaped_entry[\"opts\"] = _escape_fstab_field(entry[\"opts\"])\n+        return cls.fstab_format.format(**escaped_entry)\n \n     def __str__(self):\n         \"\"\"\n@@ -424,17 +432,6 @@ class _vfstab_entry:\n         return cls(**cls.dict_from_line(*args, **kwargs))\n \n     @classmethod\n-    def dict_to_line(cls, entry):\n-        return cls.vfstab_format.format(**entry)\n-\n-    def __str__(self):\n-        \"\"\"\n-        String value, only works for full repr\n-        \"\"\"\n-        return self.dict_to_line(self.criteria)\n-\n-    def __repr__(self):\n-        \"\"\"\n         Always works\n         \"\"\"\n         return repr(self.criteria)\n"
+  },
+  "saltstack__salt-70912": {
+    "model_name_or_path": "gemini/gemini-2.5-flash",
+    "instance_id": "saltstack__salt-70912",
+    "model_patch": "diff --git a/salt/modules/kernelpkg_linux_apt.py b/salt/modules/kernelpkg_linux_apt.py\nindex 8d18ef2..faa0fba 100644\n--- a/salt/modules/kernelpkg_linux_apt.py\n+++ b/salt/modules/kernelpkg_linux_apt.py\n@@ -83,7 +83,7 @@ def latest_available():\n     if result == \"\":\n         return latest_installed()\n \n-    version = re.match(r\"^(\\d+\\.\\d+\\.\\d+)\\.(\\d+)\", result)\n+    version = re.match(r\"^(\\d+\\.\\d+\\.\\d+)[\\-\\.](\\d+)\", result)\n     return f\"{version.group(1)}-{version.group(2)}-{_kernel_type()}\"\n \n \n"
+  }
+}

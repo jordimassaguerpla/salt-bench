@@ -1,0 +1,120 @@
+2026-11-30 13:26:27,272 - minisweagent - INFO - Loading dataset ./data, split test...
+2026-11-30 13:26:27,314 - minisweagent - INFO - Running on 1 instances...
+2026-11-30 13:26:27,314 - minisweagent - INFO - Building agent config from specs: ['/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/config/benchmarks/swebench.yaml']
+2026-11-30 13:26:28,240 - minisweagent - ERROR - Error in future for instance saltstack__salt-70770: unknown error (_ssl.c:3123)
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 248, in process_futures
+    future.result()
+    ~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 134, in process_instance
+    model = get_model(config=config.get("model", {}))
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/__init__.py", line 53, in get_model
+    model_class = get_model_class(resolved_model_name, config.pop("model_class", ""))
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/__init__.py", line 111, in get_model_class
+    from minisweagent.models.litellm_model import LitellmModel
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 9, in <module>
+    import litellm
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/__init__.py", line 28, in <module>
+    from litellm.types.integrations.datadog import DatadogInitParams
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/integrations/datadog.py", line 6, in <module>
+    from litellm.types.integrations.custom_logger import StandardCustomLoggerInitParams
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/integrations/custom_logger.py", line 7, in <module>
+    from litellm.types.llms.base import LiteLLMBaseModel
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/llms/base.py", line 3, in <module>
+    from openai._models import BaseModel as OpenAIObject
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/__init__.py", line 12, in <module>
+    from ._client import Client, OpenAI, Stream, Timeout, Transport, AsyncClient, AsyncOpenAI, AsyncStream, RequestOptions
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_client.py", line 72, in <module>
+    from ._base_client import (
+    ...<4 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_base_client.py", line 1574, in <module>
+    from ._vendor.httpx_aiohttp import Httpx2AiohttpClient
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_vendor/httpx_aiohttp/__init__.py", line 7, in <module>
+    from .transport import AiohttpTransport
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_vendor/httpx_aiohttp/transport.py", line 10, in <module>
+    import aiohttp
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/__init__.py", line 6, in <module>
+    from .client import (
+    ...<44 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/client.py", line 85, in <module>
+    from .connector import (
+    ...<5 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/connector.py", line 928, in <module>
+    _SSL_CONTEXT_VERIFIED = _make_ssl_context(True)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/connector.py", line 911, in _make_ssl_context
+    sslcontext = ssl.create_default_context()
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/ssl.py", line 698, in create_default_context
+    context = SSLContext(PROTOCOL_TLS_CLIENT)
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/ssl.py", line 438, in __new__
+    self = _SSLContext.__new__(cls, protocol)
+ssl.SSLError: unknown error (_ssl.c:3123)
+2026-11-30 13:33:41,919 - minisweagent - INFO - Loading dataset ./data, split test...
+2026-11-30 13:33:41,953 - minisweagent - INFO - Running on 1 instances...
+2026-11-30 13:33:41,954 - minisweagent - INFO - Building agent config from specs: ['/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/config/benchmarks/swebench.yaml']
+2026-11-30 13:33:42,456 - minisweagent - ERROR - Error in future for instance saltstack__salt-70770: unknown error (_ssl.c:3123)
+Traceback (most recent call last):
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 248, in process_futures
+    future.result()
+    ~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/run/benchmarks/swebench.py", line 134, in process_instance
+    model = get_model(config=config.get("model", {}))
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/__init__.py", line 53, in get_model
+    model_class = get_model_class(resolved_model_name, config.pop("model_class", ""))
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/__init__.py", line 111, in get_model_class
+    from minisweagent.models.litellm_model import LitellmModel
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/minisweagent/models/litellm_model.py", line 9, in <module>
+    import litellm
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/__init__.py", line 28, in <module>
+    from litellm.types.integrations.datadog import DatadogInitParams
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/integrations/datadog.py", line 6, in <module>
+    from litellm.types.integrations.custom_logger import StandardCustomLoggerInitParams
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/integrations/custom_logger.py", line 7, in <module>
+    from litellm.types.llms.base import LiteLLMBaseModel
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/litellm/types/llms/base.py", line 3, in <module>
+    from openai._models import BaseModel as OpenAIObject
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/__init__.py", line 12, in <module>
+    from ._client import Client, OpenAI, Stream, Timeout, Transport, AsyncClient, AsyncOpenAI, AsyncStream, RequestOptions
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_client.py", line 72, in <module>
+    from ._base_client import (
+    ...<4 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_base_client.py", line 1574, in <module>
+    from ._vendor.httpx_aiohttp import Httpx2AiohttpClient
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_vendor/httpx_aiohttp/__init__.py", line 7, in <module>
+    from .transport import AiohttpTransport
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/openai/_vendor/httpx_aiohttp/transport.py", line 10, in <module>
+    import aiohttp
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/__init__.py", line 6, in <module>
+    from .client import (
+    ...<44 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/client.py", line 85, in <module>
+    from .connector import (
+    ...<5 lines>...
+    )
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/connector.py", line 928, in <module>
+    _SSL_CONTEXT_VERIFIED = _make_ssl_context(True)
+  File "/home/jordi/work/galaxy/salt-bench/.venv/lib/python3.13/site-packages/aiohttp/connector.py", line 911, in _make_ssl_context
+    sslcontext = ssl.create_default_context()
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/ssl.py", line 698, in create_default_context
+    context = SSLContext(PROTOCOL_TLS_CLIENT)
+  File "/home/jordi/.local/share/uv/python/cpython-3.13.2-linux-x86_64-gnu/lib/python3.13/ssl.py", line 438, in __new__
+    self = _SSLContext.__new__(cls, protocol)
+ssl.SSLError: unknown error (_ssl.c:3123)

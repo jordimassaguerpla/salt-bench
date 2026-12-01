@@ -1,0 +1,9 @@
+diff --git a/salt/modules/xml.py b/salt/modules/xml.py
+index 574ca62..a191440 100644
+--- a/salt/modules/xml.py
++++ b/salt/modules/xml.py
+@@ -99,3 +99,4 @@ def set_attribute(file, element, key, value):
+     element.set(key, str(value))
+     root.write(file)
+     return True
++# Negative control

@@ -1,0 +1,33 @@
+{
+  "instance_id": "saltstack__salt-70716",
+  "base_commit": "3e1494c9f53ef67c27036f3106b33d1fab411805",
+  "image": "salt-bench:70716",
+  "accepted": true,
+  "test_files": [
+    "tests/pytests/unit/utils/test_saltclass.py"
+  ],
+  "before_exit_code": 1,
+  "before": {
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_single_class_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_deeper_nesting_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_key_present_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_list_key_absent_no_marker_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_empty_list_key_absent_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_extend_key_present_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_merged_list_has_no_duplicates_70022": "FAILED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_class_list_override_70022": "FAILED"
+  },
+  "after_exit_code": 0,
+  "after": {
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_single_class_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_deeper_nesting_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_list_override_key_present_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_list_key_absent_no_marker_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_empty_list_key_absent_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_dict_merge_plain_extend_key_present_50755": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_merged_list_has_no_duplicates_70022": "PASSED",
+    "tests/pytests/unit/utils/test_saltclass.py::test_get_pillars_class_list_override_70022": "PASSED"
+  },
+  "FAIL_TO_PASS": 2,
+  "PASS_TO_PASS": 6
+}

@@ -1,0 +1,12 @@
+{
+  "saltstack__salt-70716": {
+    "model_name_or_path": "gemini/gemini-4-argon",
+    "instance_id": "saltstack__salt-70716",
+    "model_patch": ""
+  },
+  "saltstack__salt-70667": {
+    "model_name_or_path": "gemini/gemini-4-argon",
+    "instance_id": "saltstack__salt-70667",
+    "model_patch": ""
+  }
+}

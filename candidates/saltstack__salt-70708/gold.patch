@@ -1,0 +1,104 @@
+diff --git a/changelog/67894.fixed.md b/changelog/67894.fixed.md
+new file mode 100644
+index 000000000000..2e9790f8aa86
+--- /dev/null
++++ b/changelog/67894.fixed.md
+@@ -0,0 +1,1 @@
++Fixed ``cp.list_master``, ``cp.list_master_dirs`` and related fileserver listing functions ignoring a trailing slash on ``prefix``. A prefix such as ``demo/a/b/c/`` now returns only entries under that directory instead of also returning siblings like ``demo/a/b/c_file``.
+diff --git a/salt/fileserver/__init__.py b/salt/fileserver/__init__.py
+index f7cbe016c150..4f881f75616f 100644
+--- a/salt/fileserver/__init__.py
++++ b/salt/fileserver/__init__.py
+@@ -320,6 +320,25 @@ def clear_lock(clear_func, role, remote=None, lock_type="update"):
+     return clear_func(remote=remote, lock_type=lock_type)
+ 
+ 
++def _matches_prefix(path, prefix):
++    """
++    Return True if ``path`` matches ``prefix``.
++
++    A prefix ending in ``/`` is treated as a directory and only matches
++    entries beneath it (not siblings that merely share the leading characters,
++    e.g. ``a/b/c/`` must not match ``a/b/c_file``). Otherwise a plain string
++    prefix match is used, as before.
++    """
++    if not prefix:
++        return True
++    stripped = prefix.strip("/")
++    if not stripped:
++        return True
++    if prefix.endswith("/"):
++        return path.startswith(stripped + "/")
++    return path.startswith(stripped)
++
++
+ class Fileserver:
+     """
+     Create a fileserver wrapper object that wraps the fileserver functions and
+@@ -773,9 +792,7 @@ def file_list(self, load):
+             if fstr in self.servers:
+                 ret.update(self.servers[fstr](load))
+         # some *fs do not handle prefix. Ensure it is filtered
+-        prefix = load.get("prefix", "").strip("/")
+-        if prefix != "":
+-            ret = [f for f in ret if f.startswith(prefix)]
++        ret = [f for f in ret if _matches_prefix(f, load.get("prefix", ""))]
+         return sorted(ret)
+ 
+     @ensure_unicode_args
+@@ -798,9 +815,7 @@ def file_list_emptydirs(self, load):
+             if fstr in self.servers:
+                 ret.update(self.servers[fstr](load))
+         # some *fs do not handle prefix. Ensure it is filtered
+-        prefix = load.get("prefix", "").strip("/")
+-        if prefix != "":
+-            ret = [f for f in ret if f.startswith(prefix)]
++        ret = [f for f in ret if _matches_prefix(f, load.get("prefix", ""))]
+         return sorted(ret)
+ 
+     @ensure_unicode_args
+@@ -823,9 +838,7 @@ def dir_list(self, load):
+             if fstr in self.servers:
+                 ret.update(self.servers[fstr](load))
+         # some *fs do not handle prefix. Ensure it is filtered
+-        prefix = load.get("prefix", "").strip("/")
+-        if prefix != "":
+-            ret = [f for f in ret if f.startswith(prefix)]
++        ret = [f for f in ret if _matches_prefix(f, load.get("prefix", ""))]
+         return sorted(ret)
+ 
+     @ensure_unicode_args
+@@ -848,9 +861,9 @@ def symlink_list(self, load):
+             if symlstr in self.servers:
+                 ret = self.servers[symlstr](load)
+         # some *fs do not handle prefix. Ensure it is filtered
+-        prefix = load.get("prefix", "").strip("/")
+-        if prefix != "":
+-            ret = {x: y for x, y in ret.items() if x.startswith(prefix)}
++        ret = {
++            x: y for x, y in ret.items() if _matches_prefix(x, load.get("prefix", ""))
++        }
+         return ret
+ 
+ 
+diff --git a/salt/fileserver/roots.py b/salt/fileserver/roots.py
+index 2c8edc36ad5b..3593f9a2c321 100644
+--- a/salt/fileserver/roots.py
++++ b/salt/fileserver/roots.py
+@@ -520,10 +520,11 @@ def symlink_list(load):
+     ):
+         return ret
+ 
+-    if "prefix" in load:
+-        prefix = load["prefix"].strip("/")
+-    else:
+-        prefix = ""
++    prefix = load.get("prefix", "")
+ 
+     symlinks = _file_lists(load, "links")
+-    return {key: val for key, val in symlinks.items() if key.startswith(prefix)}
++    return {
++        key: val
++        for key, val in symlinks.items()
++        if salt.fileserver._matches_prefix(key, prefix)
++    }

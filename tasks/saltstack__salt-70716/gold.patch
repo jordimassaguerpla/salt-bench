@@ -1,0 +1,26 @@
+diff --git a/changelog/70022.fixed.md b/changelog/70022.fixed.md
+new file mode 100644
+index 000000000000..f4c95ad4476a
+--- /dev/null
++++ b/changelog/70022.fixed.md
+@@ -0,0 +1,1 @@
++Fixed saltclass repeating list entries from later classes in the merged pillar, and ignoring a `^` list override set in a class, by no longer letting the `__pillar__` merge alter the class definitions.
+diff --git a/salt/utils/saltclass.py b/salt/utils/saltclass.py
+index dde313a16d84..68a12604f23c 100644
+--- a/salt/utils/saltclass.py
++++ b/salt/utils/saltclass.py
+@@ -327,7 +327,13 @@ def expand_classes_in_order(minion_dict, salt_data, seen_classes, classes_to_exp
+             # Merge newly found pillars into existing ones
+             new_pillars = klass_dict[klass].get("pillars", {})
+             if new_pillars:
+-                dict_merge(salt_data["__pillar__"], new_pillars)
++                # Deepcopy so salt_data["__pillar__"] gets its own copy of the
++                # class's pillars. dict_merge stores lists from new_pillars in
++                # __pillar__ by reference and later extends them in place, which
++                # would also change the class's own lists. The final merge
++                # (in expanded_dict_from_minion) reads those same class dicts from
++                # expanded_classes, so it would then see duplicated entries.
++                dict_merge(salt_data["__pillar__"], copy.deepcopy(new_pillars))
+ 
+             if "classes" in klass_dict[klass]:
+                 nested_classes = expand_classes_in_order(
