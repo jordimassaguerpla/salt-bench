@@ -412,10 +412,6 @@ Use `--filter '^saltstack__salt-70770$'` for a single-instance agent run and the
 
 ## 11. Other models (planned, not evaluated)
 
-### Helmcode / DeepSeek
-
-If Helmcode exposes an OpenAI-compatible endpoint, use a separate config overlay with `model.model_name: openai/deepseek-v4-flash` and `model.model_kwargs.api_base` set to the actual endpoint. Set the required host API key securely. Pass the overlay after `configs/salt-bench.yaml` and use the matching `--model`. The endpoint, authentication and reasoning options still need confirmation; no DeepSeek result is available.
-
 ### Local specialized model
 
 Candidate: [ricdomolm/mini-coder-1.7b](https://huggingface.co/ricdomolm/mini-coder-1.7b), followed by its 4B variant and a Salt-fine-tuned model. A proposed vLLM setup (requires compatible hardware):
