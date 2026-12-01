@@ -488,3 +488,67 @@ Gemini 2.5 Flash detailed results: Mount 0/6 F2P and 0/28 P2P; SaltClass 1/2 and
 Original run IDs: `salt-gold-all-001`, `negative-control-all-001`, `gemini-all-001`, `gemini-2.5-pro-all-002`, `gemini-3.8-flash-all-002`. The two latest aggregate JSON reports confirm four completed instances each, no empty patches, infrastructure failures, ambiguous failures or errors. Detailed F2P/P2P counts for Pro and 3.8 Flash are not present in those aggregate reports.
 
 The benchmark distinguishes model performance in this small sample. These are single-run results on four manually selected bugs, not statistically robust estimates of general coding ability or evidence of fine-tuning gains.
+
+## Quality and Cost Comparison
+
+The following table summarizes the results of running three Gemini models
+against the four validated Salt Bench instances using mini-SWE-agent.
+
+| Metric | Gemini 2.5 Flash | Gemini 2.5 Pro | Gemini 3.8 Flash |
+|---|---:|---:|---:|
+| Resolved instances | 0/4 | 0/4 | 3/4 |
+| Resolved rate | 0% | 0% | 75% |
+| Total cost (USD) | $0.111 | $0.519 | $2.192 |
+| Average cost per instance | $0.028 | $0.130 | $0.548 |
+| Cost per resolved instance | N/A | N/A | $0.731 |
+| Total API calls | 98 | 48 | 248 |
+| Average API calls per instance | 24.5 | 12 | 62 |
+
+The total estimated cost of evaluating all three models was $2.82.
+
+### Key Findings
+
+- **Gemini 3.8 Flash** achieved the highest resolved rate (75%),
+  but was approximately 19.7 times more expensive than Gemini 2.5 Flash
+  and required 2.5 times more API calls.
+- **Gemini 2.5 Pro** was approximately 4.7 times more expensive than
+  Gemini 2.5 Flash, without improving the resolved rate.
+- **Gemini 2.5 Flash** was the most cost-effective model in terms of
+  cost per attempt, but did not fully resolve any of the four instances.
+
+### Baseline for Fine-Tuning
+
+These results establish an initial baseline for evaluating specialized
+and fine-tuned models.
+
+The objective is to achieve a comparable or higher resolved rate while
+reducing inference costs and improving agent efficiency.
+
+Relevant evaluation metrics include:
+
+- Resolved rate.
+- FAIL_TO_PASS and PASS_TO_PASS rates.
+- Cost per attempted instance.
+- Cost per resolved instance.
+- Number of API calls.
+- Execution time.
+- Token consumption.
+
+For self-hosted models, infrastructure and computational costs should
+be considered instead of commercial API pricing.
+
+### Limitations
+
+These results are preliminary and should not be generalized beyond
+the current dataset.
+
+- The benchmark currently contains only four validated instances.
+- Each model was evaluated once per instance.
+- Costs are estimated by LiteLLM and may differ from actual provider billing.
+- API calls are not necessarily equivalent to agent steps.
+- Results reflect the combined performance of the model and the agent
+  configuration, rather than the model in isolation.
+- Potential training data contamination has not been ruled out.
+
+Future work should expand the dataset, repeat experiments to measure
+variability, and compare specialized models before and after fine-tuning.
